@@ -1,4 +1,4 @@
-const port = 3004
+const port = process.env.PORT || 3004
 const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
@@ -27,4 +27,4 @@ db.on("disconnected", () => console.log("MongoDB disconnected"));
 
 app.use(express.json());
 const weatherRoutes = require ("./routes/weatherRoutes");
-app.use("/travel_brain", weatherRoutes);
+app.use("/", weatherRoutes);
